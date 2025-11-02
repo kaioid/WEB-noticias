@@ -1,0 +1,14 @@
+<div class="news-detail">
+  <ng-container *ngIf="loading; else content">
+    <app-skeleton [items]="skeletonItems"></app-skeleton>
+  </ng-container>
+
+  <ng-template #content>
+    <h2>{{ newsItem.title }}</h2>
+    <span>{{ newsItem.hat }}</span>
+    <p><strong>Autor:</strong> {{ newsItem.author }}</p>
+    <p><strong>Data de Publicação:</strong> {{ newsItem.publishDate }}</p>
+    <img [src]="newsItem.img" alt="{{ newsItem.title }}" />
+    <p>{{ newsItem.text }}</p>
+  </ng-template>
+</div>

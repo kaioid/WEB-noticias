@@ -1,0 +1,50 @@
+<ng-container>
+  <ng-container *ngIf="items && items.length; else legacy">
+    <ng-container *ngFor="let item of items">
+      <div
+        *ngIf="item.type === 'image'"
+        class="skeleton skeleton-image"
+        [style.width]="item.width ? item.width : '100%'"
+        [style.height]="item.height ? item.height : imageHeight"
+        [ngClass]="item.class"
+      ></div>
+
+      <div
+        *ngIf="item.type === 'line'"
+        class="skeleton skeleton-line"
+        [style.width]="item.width ? item.width : '100%'"
+        [style.height]="item.height ? item.height : lineHeight"
+        [ngClass]="item.class"
+      ></div>
+    </ng-container>
+  </ng-container>
+
+  <ng-template #legacy>
+    <div
+      *ngIf="image"
+      class="skeleton skeleton-image"
+      [style.height]="imageHeight"
+    ></div>
+    <ng-container *ngIf="!image">
+      <ng-container
+        *ngIf="linesConfig && linesConfig.length; else fallbackLines"
+      >
+        <div
+          *ngFor="let cfg of linesConfig"
+          class="skeleton skeleton-line"
+          [style.width]="cfg.width ? cfg.width : '100%'"
+          [style.height]="cfg.height ? cfg.height : lineHeight"
+        ></div>
+      </ng-container>
+
+      <ng-template #fallbackLines>
+        <div
+          *ngFor="let _ of [].constructor(lines); let i = index"
+          class="skeleton skeleton-line"
+          [style.width]="lineWidths && lineWidths[i] ? lineWidths[i] : '100%'"
+          [style.height]="lineHeight"
+        ></div>
+      </ng-template>
+    </ng-container>
+  </ng-template>
+</ng-container>

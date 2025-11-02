@@ -1,0 +1,9 @@
+<div class="news-grid">
+  <ng-container *ngIf="isLoading; else showCards">
+    <app-news-card *ngFor="let _ of placeholders" [loading]="true"></app-news-card>
+  </ng-container>
+
+  <ng-template #showCards>
+    <app-news-card *ngFor="let card of data" [cardData]="card"></app-news-card>
+  </ng-template>
+</div>

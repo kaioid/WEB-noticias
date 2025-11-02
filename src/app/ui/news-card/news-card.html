@@ -1,0 +1,17 @@
+<div class="card" [attr.aria-busy]="loading">
+  <ng-container *ngIf="loading; else content">
+    <app-skeleton [items]="skeletonItems"></app-skeleton>
+  </ng-container>
+
+  <ng-template #content>
+    <div class="image">
+      <img [src]="cardData.img" alt="Imagem da notícia" class="card-image" />
+    </div>
+    <div class="card-content">
+      <h2 class="card-title">{{ cardData.title }}</h2>
+      <a [routerLink]="['/noticia', cardData.id]" class="read-more"
+        >Leia mais</a
+      >
+    </div>
+  </ng-template>
+</div>

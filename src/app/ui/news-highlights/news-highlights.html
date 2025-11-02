@@ -1,0 +1,19 @@
+<div class="highlights-banner" [attr.aria-busy]="loading">
+  <ng-container *ngIf="loading; else content">
+    <app-skeleton [items]="skeletonItems"></app-skeleton>
+  </ng-container>
+
+  <ng-template #content>
+    <div class="highlighted-image">
+      <img
+        [src]="highlightedNews.img"
+        alt="Imagem da notícia em destaque"
+        class="highlighted-news-image"
+      />
+    </div>
+    <div class="content-block">
+      <span class="highlighted-title">{{ highlightedNews.title }}</span>
+      <p class="highlighted-content">{{ highlightedNews.text }}</p>
+    </div>
+  </ng-template>
+</div>
